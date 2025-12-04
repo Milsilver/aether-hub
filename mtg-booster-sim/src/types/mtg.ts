@@ -21,6 +21,14 @@ export interface ScryfallCard {
         large: string;
         art_crop: string;
     };
+    card_faces?: {
+        image_uris: {
+            small: string;
+            normal: string;
+            large: string;
+            art_crop: string;
+        };
+    }[];
     prices: {
         usd?: string | null;
         usd_foil?: string | null;

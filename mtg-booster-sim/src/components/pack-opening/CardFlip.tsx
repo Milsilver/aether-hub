@@ -10,7 +10,7 @@ interface CardFlipProps {
 
 export function CardFlip({ card, isFlipped, onFlip, showMythicEffect = false }: CardFlipProps) {
     const isMythic = card.rarity === 'mythic';
-    const cardBackUrl = 'https://cards.scryfall.io/large/back/0/0/0000579f-7b35-4ed3-b44c-db2a538066fe.jpg';
+    const cardBackUrl = 'https://upload.wikimedia.org/wikipedia/en/a/aa/Magic_the_gathering-card_back.jpg';
 
     return (
         <div className="perspective-1500 w-full h-full">
@@ -41,12 +41,16 @@ export function CardFlip({ card, isFlipped, onFlip, showMythicEffect = false }: 
                         transform: 'rotateY(180deg)',
                     }}
                 >
-                    {card.image_uris?.normal && (
+                    {(card.image_uris?.normal || card.card_faces?.[0]?.image_uris?.normal) ? (
                         <img
-                            src={card.image_uris.normal}
+                            src={card.image_uris?.normal || card.card_faces?.[0]?.image_uris?.normal}
                             alt={card.name}
                             className="w-full h-full object-cover"
                         />
+                    ) : (
+                        <div className="w-full h-full bg-gray-800 flex items-center justify-center text-center p-4">
+                            <span className="text-sm text-gray-400">Image not available</span>
+                        </div>
                     )}
 
                     {/* Foil overlay effect */}
