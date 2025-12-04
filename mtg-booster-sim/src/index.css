@@ -1,17 +1,86 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cinzel:wght@400;600;700&display=swap');
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@theme {
+  /* Colors */
+  --color-primary: #8B5CF6;
+  --color-primary-dark: #6D28D9;
+  --color-primary-light: #A78BFA;
+
+  --color-accent-cyan: #06B6D4;
+  --color-accent-gold: #F59E0B;
+  --color-accent-mythic: #FF6B35;
+
+  --color-background: #0F172A;
+  --color-background-card: #1E293B;
+  --color-background-elevated: #334155;
+
+  --color-rarity-common: #1F2937;
+  --color-rarity-uncommon: #6B7280;
+  --color-rarity-rare: #F59E0B;
+  --color-rarity-mythic: #EF4444;
+
+  /* Fonts */
+  --font-family-sans: 'Inter', system-ui, sans-serif;
+  --font-family-display: 'Cinzel', serif;
+
+  /* Animations */
+  --animate-flip: flip 0.6s ease-in-out;
+  --animate-tear: tear 0.5s ease-out;
+  --animate-particle: particle 1.5s ease-out forwards;
+}
+
+@keyframes flip {
+  0% {
+    transform: rotateY(0deg);
+  }
+
+  100% {
+    transform: rotateY(180deg);
+  }
+}
+
+@keyframes tear {
+  0% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1.2) rotate(15deg);
+    opacity: 0;
+  }
+}
+
+@keyframes particle {
+  0% {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(var(--tx), var(--ty));
+    opacity: 0;
+  }
+}
 
 @layer base {
   body {
-    @apply bg-background text-white antialiased;
-    font-family: 'Inter', system-ui, sans-serif;
+    background-color: var(--color-background);
+    color: white;
+    font-family: var(--font-family-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-display;
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-family-display);
   }
 }
 

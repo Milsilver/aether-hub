@@ -22,7 +22,9 @@ function getRandomCards(cards: ScryfallCard[], count: number): ScryfallCard[] {
  * See ADR-0003 for detailed rationale
  */
 export function generatePlayBooster(allCards: ScryfallCard[]): ScryfallCard[] {
-    const commons = allCards.filter(c => c.rarity === 'common' && c.booster);
+    // Filter cards by rarity and ensure they are in boosters
+    // Exclude Basic Lands from commons to avoid double counting (lands have their own slot)
+    const commons = allCards.filter(c => c.rarity === 'common' && c.booster && !c.type_line?.includes('Basic Land'));
     const uncommons = allCards.filter(c => c.rarity === 'uncommon' && c.booster);
     const rares = allCards.filter(c => c.rarity === 'rare' && c.booster);
     const mythics = allCards.filter(c => c.rarity === 'mythic' && c.booster);
@@ -34,24 +36,39 @@ export function generatePlayBooster(allCards: ScryfallCard[]): ScryfallCard[] {
 
     const booster: ScryfallCard[] = [];
 
-    // 1. Add 7 commons
-    booster.push(...getRandomCards(commons, 7));
+    // 1. Add 6 Commons (Slots 1-6)
+    // Note: Play Boosters have 6 dedicated common slots
+    booster.push(...getRandomCards(commons, 6));
 
-    // 2. Add 3 uncommons
+    // 2. Add 1 Common or The List (Slot 7)
+    // For MVP, we treat this as a 7th common
+    booster.push(...getRandomCards(commons, 1));
+
+    // 3. Add 3 Uncommons (Slots 8-10)
     booster.push(...getRandomCards(uncommons, 3));
 
-    // 3. Add 1 rare/mythic (ratio 7:1 = 87.5% rare, 12.5% mythic)
+    // 4. Add 1 Wildcard (Slot 11) - Can be any rarity
+    // For MVP, we pick from all non-land cards
+    const allNonLand = [...commons, ...uncommons, ...rares, ...mythics];
+    booster.push(...getRandomCards(allNonLand, 1));
+
+    // 5. Add 1 Main Set Rare/Mythic (Slot 12)
     const isMythic = Math.random() < 0.125;
     const rareSlot = isMythic ? mythics : rares;
 
     if (rareSlot.length === 0) {
-        // Fallback if no mythics available
         booster.push(...getRandomCards(rares, 1));
     } else {
         booster.push(...getRandomCards(rareSlot, 1));
     }
 
-    // 4. Add 1 land (33% chance full-art)
+    // 6. Add 1 Foil (Slot 13) - Any rarity
+    const boosterCards = allCards.filter(c => c.booster);
+    const foilCard = { ...getRandomCards(boosterCards, 1)[0] };
+    foilCard.foil = true;
+    booster.push(foilCard);
+
+    // 7. Add 1 Land (Slot 14)
     if (lands.length > 0) {
         const landCard = { ...getRandomCards(lands, 1)[0] };
         const isFullArt = Math.random() < 0.33;
@@ -63,13 +80,7 @@ export function generatePlayBooster(allCards: ScryfallCard[]): ScryfallCard[] {
         booster.push(landCard);
     }
 
-    // 5. Add 1 foil (any rarity from the set)
-    const boosterCards = allCards.filter(c => c.booster);
-    const foilCard = { ...getRandomCards(boosterCards, 1)[0] };
-    foilCard.foil = true;
-    booster.push(foilCard);
-
-    return booster; // Total: 14 cards (or 13 if no lands available)
+    return booster; // Total: 14 cards
 }
 
 /**
