@@ -206,4 +206,67 @@ src/
 
 ---
 
-*Journal mis à jour en temps réel pendant l'implémentation*
+
+---
+
+## Étape 6 : Correction Configuration PostCSS
+
+**Date :** 2025-12-04 21:55
+**Statut :** ✅ TERMINÉ
+
+**Problème :** CSS Tailwind ne chargeait pas (styles manquants)
+**Cause :** Configuration PostCSS incomplète pour Tailwind v4
+**Solution :**
+- Ajout de `autoprefixer`
+- Configuration explicite dans `postcss.config.js`
+- Mise à jour `index.css` avec syntaxe `@import` et `@theme`
+
+**Fichiers modifiés :**
+- `postcss.config.js`
+- `src/index.css`
+
+---
+
+## Étape 7 : Implémentation Tests Unitaires
+
+**Date :** 2025-12-04 22:15
+**Statut :** ✅ TERMINÉ
+
+**Tests implémentés (Vitest) :**
+1. **Booster Generator :**
+   - Composition 14 cartes (avec Wildcard slot)
+   - Ratio Rare/Mythic (7:1)
+   - Présence Foil et Land
+2. **User Store :**
+   - Gestion Gold (spend/add)
+   - Persistance LocalStorage
+   - Daily Rewards
+3. **Scryfall Service :**
+   - Throttling (100ms)
+   - Caching (TTL 24h)
+   - Retry logic
+
+**Correction majeure :**
+- Ajout du slot "Wildcard" manquant dans `boosterGenerator.ts` pour atteindre 14 cartes.
+
+**Résultat :** 44 tests passés (100%)
+
+---
+
+## Étape 8 : Corrections UI & Assets
+
+**Date :** 2025-12-04 22:25
+**Statut :** ✅ TERMINÉ
+
+**Corrections apportées :**
+1. **Image Dos de Carte :**
+   - Remplacement URL Scryfall cassée par URL Wikimedia stable
+2. **Cartes Double-Face (DFC) :**
+   - Support des cartes type Avatar/MKM
+   - Affichage du verso réel (face 2) au lieu du dos générique
+   - Modification `CardFlip.tsx` et `types/mtg.ts`
+
+**Fichiers modifiés :**
+- `src/components/pack-opening/CardFlip.tsx`
+- `src/types/mtg.ts`
+
