@@ -10,7 +10,12 @@ interface CardFlipProps {
 
 export function CardFlip({ card, isFlipped, onFlip, showMythicEffect = false }: CardFlipProps) {
     const isMythic = card.rarity === 'mythic';
-    const cardBackUrl = 'https://upload.wikimedia.org/wikipedia/en/a/aa/Magic_the_gathering-card_back.jpg';
+    // For double-faced cards, use the back face image as the card back
+    // Otherwise use the standard MTG card back
+    const isDoubleFaced = card.card_faces && card.card_faces.length > 1;
+    const cardBackUrl = isDoubleFaced && card.card_faces?.[1]?.image_uris?.normal
+        ? card.card_faces[1].image_uris.normal
+        : 'https://upload.wikimedia.org/wikipedia/en/a/aa/Magic_the_gathering-card_back.jpg';
 
     return (
         <div className="perspective-1500 w-full h-full">
